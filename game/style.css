@@ -1,0 +1,55 @@
+/* Emberfall page shell: the canvas is authored at a fixed 1280x720 and
+   scales down proportionally on smaller viewports. In a 1280x720 viewport
+   the canvas sits at 0,0 at exactly 1:1 so screenshots are pixel-true. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #0b0708;
+  color: #e8dcc8;
+  font-family: Georgia, "Times New Roman", serif;
+  min-height: 100vh;
+}
+body {
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #2a1410 0%, #140a0a 55%, #070405 100%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+#stage {
+  width: min(1280px, 100vw);
+  margin: 0 auto;
+  padding: 0;
+}
+canvas#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 720;
+  background: #160d0e;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.75), 0 0 0 1px #3a2320;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+#hint {
+  margin: 8px 4px 14px;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: #b9a888;
+}
+@media (max-width: 700px) {
+  #hint { font-size: 11px; }
+}
+
+::selection { background: #7a3d1e; color: #fff3d6; }
+canvas#game:focus-visible {
+  outline: 3px solid #ffd166;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  canvas#game { box-shadow: none; }
+}
